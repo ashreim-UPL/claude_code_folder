@@ -26,9 +26,9 @@ SOURCE_XL   = BASE / "inputs"  / "Vendor Analysis Assessment \u2013 AJShreim.xls
 COMPLETED   = BASE / "outputs" / "Vendor_Analysis_Completed.xlsx"
 INPUT_CSV   = BASE / "inputs"  / "vendors_raw.csv"
 
-VALID_ACTIONS   = {"consolidate", "terminate", "optimize"}   # first word of suggestion
+VALID_ACTIONS   = {"consolidate", "terminate", "optimize"}   # exact value in col E
 FALLBACK_DESC   = "Corporate services vendor"
-FALLBACK_SUGG   = "optimize costs \u2014 review spend annually; benchmark at renewal"
+FALLBACK_NOTE   = "review spend annually; benchmark at renewal"   # col F fallback text
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -87,7 +87,7 @@ def load_csv_costs() -> dict[str, float]:
 def load_completed_rows() -> list[dict]:
     """
     Return all data rows from the completed workbook's Vendor Analysis Assessment tab.
-    Each dict has keys: vendor_name, department, cost, description, suggestion.
+    Keys: vendor_name, department, cost, description, action (col E), notes (col F).
     """
     wb = openpyxl.load_workbook(COMPLETED, read_only=True, data_only=True)
     ws = wb["Vendor Analysis Assessment"]
@@ -99,7 +99,8 @@ def load_completed_rows() -> list[dict]:
                 "department":  str(row[1]).strip() if row[1] else "",
                 "cost":        float(row[2]) if row[2] is not None else 0.0,
                 "description": str(row[3]).strip() if row[3] else "",
-                "suggestion":  str(row[4]).strip() if row[4] else "",
+                "action":      str(row[4]).strip() if row[4] else "",   # col E: verb only
+                "notes":       str(row[5]).strip() if row[5] else "",   # col F: detail text
             })
     wb.close()
     return rows
@@ -237,54 +238,62 @@ def run_checks() -> bool:
         print(f"    {dept:<22} {count:>4}  {bar}")
 
     # ── 5. VALID ACTIONS ──────────────────────────────────────────────────
-    section("CHECK 5 · All suggestion actions start with a valid verb")
-    print(f"  Valid first words: {sorted(VALID_ACTIONS)}")
+    section("CHECK 5 · Col E action values are exactly Consolidate / Terminate / Optimize")
+    print(f"  Valid values: {sorted(VALID_ACTIONS)}")
     print()
 
     bad_actions: list[tuple[int, str, str]] = []
     action_counter: Counter = Counter()
     for i, row in enumerate(completed, start=2):
-        first = row["suggestion"].split()[0].rstrip(",").lower() if row["suggestion"] else ""
-        action_counter[first] += 1
-        if first not in VALID_ACTIONS:
-            bad_actions.append((i, row["vendor_name"], row["suggestion"][:60]))
+        verb = row["action"].lower()
+        action_counter[row["action"]] += 1
+        if verb not in VALID_ACTIONS:
+            bad_actions.append((i, row["vendor_name"], row["action"][:60]))
 
     ok = result(
-        f"All {len(completed)} suggestions start with Consolidate / Terminate / Optimize",
+        f"All {len(completed)} col-E cells contain a valid action verb",
         len(bad_actions) == 0,
         "\n         ".join(
-            [f"Row {r}: '{n}' → '{s}'" for r, n, s in bad_actions[:10]]
+            [f"Row {r}: '{n}' -> '{s}'" for r, n, s in bad_actions[:10]]
         ) if bad_actions else "All valid",
     )
     if not ok:
-        failures.append(f"{len(bad_actions)} invalid suggestion verbs")
+        failures.append(f"{len(bad_actions)} invalid action verbs in col E")
 
     print()
-    print("  Action verb distribution:")
+    print("  Col E action distribution:")
     for verb, count in sorted(action_counter.items(), key=lambda x: -x[1]):
         pct = count / len(completed) * 100
-        print(f"    {verb.capitalize():<14} {count:>4}  ({pct:.1f}%)")
+        print(f"    {verb:<14} {count:>4}  ({pct:.1f}%)")
 
-    # ── 6. NO EMPTY DESCRIPTIONS ──────────────────────────────────────────
-    section("CHECK 6 · No empty description cells (column D)")
+    # ── 6. NO EMPTY CELLS ────────────────────────────────────────────────
+    section("CHECK 6 · No empty cells in cols D (description), E (action), F (notes)")
 
-    empty_desc  = [r for r in completed if not r["description"]]
-    empty_sugg  = [r for r in completed if not r["suggestion"]]
+    empty_desc   = [r for r in completed if not r["description"]]
+    empty_action = [r for r in completed if not r["action"]]
+    empty_notes  = [r for r in completed if not r["notes"]]
 
     ok_d = result(
-        "No empty description values",
+        "No empty description values (col D)",
         len(empty_desc) == 0,
         f"Empty: {[r['vendor_name'] for r in empty_desc[:5]]}" if empty_desc else "All populated",
     )
-    ok_s = result(
-        "No empty suggestion values",
-        len(empty_sugg) == 0,
-        f"Empty: {[r['vendor_name'] for r in empty_sugg[:5]]}" if empty_sugg else "All populated",
+    ok_e = result(
+        "No empty action values (col E)",
+        len(empty_action) == 0,
+        f"Empty: {[r['vendor_name'] for r in empty_action[:5]]}" if empty_action else "All populated",
+    )
+    ok_f = result(
+        "No empty notes values (col F)",
+        len(empty_notes) == 0,
+        f"Empty: {[r['vendor_name'] for r in empty_notes[:5]]}" if empty_notes else "All populated",
     )
     if not ok_d:
-        failures.append(f"{len(empty_desc)} empty descriptions")
-    if not ok_s:
-        failures.append(f"{len(empty_sugg)} empty suggestions")
+        failures.append(f"{len(empty_desc)} empty descriptions (col D)")
+    if not ok_e:
+        failures.append(f"{len(empty_action)} empty actions (col E)")
+    if not ok_f:
+        failures.append(f"{len(empty_notes)} empty notes (col F)")
 
     # ── 7. UNCATEGORIZED % ────────────────────────────────────────────────
     section("CHECK 7 · Uncategorized vendor % (fallback classifier hits)")
@@ -292,12 +301,11 @@ def run_checks() -> bool:
     fallback_desc_hits = sum(
         1 for r in completed if r["description"] == FALLBACK_DESC
     )
-    fallback_sugg_hits = sum(
-        1 for r in completed
-        if r["suggestion"].lower().startswith(FALLBACK_SUGG)
+    fallback_note_hits = sum(
+        1 for r in completed if r["notes"].lower().startswith(FALLBACK_NOTE)
     )
     pct_desc = fallback_desc_hits / len(completed) * 100
-    pct_sugg = fallback_sugg_hits / len(completed) * 100
+    pct_note = fallback_note_hits / len(completed) * 100
     hand_curated = len(completed) - fallback_desc_hits
 
     result(
@@ -305,11 +313,11 @@ def run_checks() -> bool:
         True,
     )
     result(
-        f"Fallback description   : {fallback_desc_hits} / {len(completed)} ({pct_desc:.1f}%) → '{FALLBACK_DESC}'",
+        f"Fallback description   : {fallback_desc_hits} / {len(completed)} ({pct_desc:.1f}%) -> '{FALLBACK_DESC}'",
         True,
     )
     result(
-        f"Fallback suggestion    : {fallback_sugg_hits} / {len(completed)} ({pct_sugg:.1f}%)",
+        f"Fallback notes (col F) : {fallback_note_hits} / {len(completed)} ({pct_note:.1f}%)",
         True,
     )
 
@@ -391,7 +399,8 @@ def run_checks() -> bool:
     print(f"  Delta         : ${abs(total_out - total_source):.6f}")
     print(f"  Rows          : {len(completed)}")
     print(f"  Classified    : {hand_curated} hand-curated  +  {fallback_desc_hits} heuristic")
-    print(f"  Uncategorized : {pct_desc:.1f}%  (heuristic fallback, not blank)")
+    print(f"  Uncategorized : {pct_desc:.1f}%  (heuristic fallback, not blank)"
+          f"  [note fallback: {pct_note:.1f}%]")
     print()
 
     return all_pass

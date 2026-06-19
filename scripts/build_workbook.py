@@ -68,7 +68,7 @@ KNOWN: dict[str, tuple[str, str, str]] = {
     "salesforce uk ltd-uk": (
         "SaaS",
         "CRM and customer-engagement platform (Sales Cloud, Service Cloud, Marketing Cloud)",
-        "Optimize costs — renegotiate multi-year enterprise agreement; audit unused licences; consolidate HubSpot/Cognism overlaps into existing Salesforce modules",
+        "Optimize — renegotiate multi-year enterprise agreement; audit unused licences; consolidate HubSpot/Cognism overlaps into existing Salesforce modules",
     ),
     "navan (tripactions inc)": (
         "G&A",
@@ -83,27 +83,27 @@ KNOWN: dict[str, tuple[str, str, str]] = {
     "bdo llp": (
         "Finance",
         "External audit and accounting advisory services",
-        "Optimize costs — benchmark against market rates at next renewal; consider fixed-fee arrangement",
+        "Optimize — benchmark against market rates at next renewal; consider fixed-fee arrangement",
     ),
     "tog uk properties limited": (
         "Facilities",
         "Flexible office and co-working space provider in the UK",
-        "Optimize costs — renegotiate lease terms; evaluate hot-desking ratio against hybrid headcount",
+        "Optimize — renegotiate lease terms; evaluate hot-desking ratio against hybrid headcount",
     ),
     "cloudcrossing bvba": (
         "Engineering",
         "Google Cloud / Workspace reseller and managed-services partner",
-        "Optimize costs — consolidate cloud spend under a single reseller; push for committed-use discounts",
+        "Optimize — consolidate cloud spend under a single reseller; push for committed-use discounts",
     ),
     "zagrebtower d.o.o.": (
         "Facilities",
         "Commercial office premises in Zagreb, Croatia",
-        "Optimize costs — benchmark against local market; assess consolidation with Weking D.O.O.",
+        "Optimize — benchmark against local market; assess consolidation with Weking D.O.O.",
     ),
     "innovent spaces private limited": (
         "Facilities",
         "Managed office space provider in India",
-        "Optimize costs — renegotiate headcount-based pricing to reflect actual occupancy",
+        "Optimize — renegotiate headcount-based pricing to reflect actual occupancy",
     ),
     "weking d.o.o.": (
         "Facilities",
@@ -113,22 +113,22 @@ KNOWN: dict[str, tuple[str, str, str]] = {
     "jensten insurance brokers": (
         "G&A",
         "Commercial insurance broker covering corporate risk and liability policies",
-        "Optimize costs — run competitive tender at next renewal cycle",
+        "Optimize — run competitive tender at next renewal cycle",
     ),
     "gpt space & co": (
         "Facilities",
         "Premium managed office and co-working space (APAC region)",
-        "Optimize costs — right-size against actual desk utilisation; renegotiate flex-desk ratio",
+        "Optimize — right-size against actual desk utilisation; renegotiate flex-desk ratio",
     ),
     "aetna life and casualty ltd": (
         "G&A",
         "Employee group health and medical insurance provider",
-        "Optimize costs — benchmark plan design vs. claims experience; explore broker-led rebid",
+        "Optimize — benchmark plan design vs. claims experience; explore broker-led rebid",
     ),
     "rsm uk corporate finance llp": (
         "M&A",
         "Financial advisory and corporate finance services (M&A due diligence, valuations)",
-        "Optimize costs — scope individual engagements with fixed-fee caps",
+        "Optimize — scope individual engagements with fixed-fee caps",
     ),
     "amazon web services llc": (
         "Engineering",
@@ -153,17 +153,17 @@ KNOWN: dict[str, tuple[str, str, str]] = {
     "telefonica global services gmbh": (
         "Engineering",
         "Global telecommunications and connectivity services",
-        "Optimize costs — audit active lines/circuits; renegotiate volume-based pricing",
+        "Optimize — audit active lines/circuits; renegotiate volume-based pricing",
     ),
     "hr solution international gmbh": (
         "G&A",
         "Employer-of-record and HR outsourcing services",
-        "Optimize costs — review headcount coverage vs. in-house HR capacity",
+        "Optimize — review headcount coverage vs. in-house HR capacity",
     ),
     "4i advisory services": (
         "Professional Services",
         "Management consulting and strategic advisory services",
-        "Optimize costs — shift to fixed-fee project engagements; reduce time-and-materials exposure",
+        "Optimize — shift to fixed-fee project engagements; reduce time-and-materials exposure",
     ),
     "4i management consulting private limited": (
         "Professional Services",
@@ -173,27 +173,27 @@ KNOWN: dict[str, tuple[str, str, str]] = {
     "bisley law ltd": (
         "Legal",
         "External legal counsel for corporate and commercial matters",
-        "Optimize costs — benchmark hourly rates; explore panel-firm arrangement with capped retainer",
+        "Optimize — benchmark hourly rates; explore panel-firm arrangement with capped retainer",
     ),
     "infosys": (
         "Engineering",
         "IT services, software development and technology outsourcing",
-        "Optimize costs — review SLA adherence; renegotiate volume tiers at contract renewal",
+        "Optimize — review SLA adherence; renegotiate volume tiers at contract renewal",
     ),
     "big frontier pty ltd (cult of monday)": (
         "Product",
         "Work-management and project-collaboration SaaS platform (Monday.com reseller)",
-        "Optimize costs — consolidate licences; evaluate overlap with existing project tools",
+        "Optimize — consolidate licences; evaluate overlap with existing project tools",
     ),
     "harmonic group limited": (
         "Professional Services",
         "Finance and accounting recruitment and talent advisory services",
-        "Optimize costs — shift to fixed-fee retained search for senior hires",
+        "Optimize — shift to fixed-fee retained search for senior hires",
     ),
     "wework singapore pte. ltd.": (
         "Facilities",
         "Co-working and flexible office space in Singapore",
-        "Optimize costs — renegotiate desk count against actual utilisation under hybrid policy",
+        "Optimize — renegotiate desk count against actual utilisation under hybrid policy",
     ),
     "cloud technology solutions ltd": (
         "Engineering",
@@ -203,52 +203,52 @@ KNOWN: dict[str, tuple[str, str, str]] = {
     "linkedin ireland limited": (
         "Marketing",
         "Professional social network — job advertising, Sales Navigator and InMail credits",
-        "Optimize costs — audit seat count for Sales Navigator; negotiate an enterprise contract",
+        "Optimize — audit seat count for Sales Navigator; negotiate an enterprise contract",
     ),
     "kimble applications ltd": (
         "SaaS",
         "Professional-services automation (PSA) platform for resource and project management",
-        "Optimize costs — review licence tiers; benchmark against Certinia/FinancialForce",
+        "Optimize — review licence tiers; benchmark against Certinia/FinancialForce",
     ),
     "sage uk limited": (
         "Finance",
         "Cloud accounting and ERP software",
-        "Optimize costs — audit active modules and user licences; negotiate annual subscription",
+        "Optimize — audit active modules and user licences; negotiate annual subscription",
     ),
     "grant thornton": (
         "Finance",
         "Audit, tax and advisory services",
-        "Optimize costs — scope work as fixed-fee engagements; benchmark vs. BDO on overlapping mandates",
+        "Optimize — scope work as fixed-fee engagements; benchmark vs. BDO on overlapping mandates",
     ),
     "ss&c intralinks inc": (
         "M&A",
         "Virtual data-room platform for M&A due diligence and secure document sharing",
-        "Optimize costs — negotiate annual subscription vs. per-transaction pricing for recurring deal flow",
+        "Optimize — negotiate annual subscription vs. per-transaction pricing for recurring deal flow",
     ),
     "veniture d.o.o.": (
         "Engineering",
         "IT staffing and software development services (Croatia)",
-        "Optimize costs — review contract rates; consider converting long-running contractors to FTE",
+        "Optimize — review contract rates; consider converting long-running contractors to FTE",
     ),
     "accutrainee limited": (
         "Legal",
         "Legal talent solutions — flexible qualified-lawyer staffing for in-house legal teams",
-        "Optimize costs — evaluate against permanent hire cost for recurring needs",
+        "Optimize — evaluate against permanent hire cost for recurring needs",
     ),
     "mason frank international ltd": (
         "Professional Services",
         "Salesforce and cloud technology recruitment specialist",
-        "Optimize costs — negotiate preferred-supplier rates; reduce reliance on contingency recruitment",
+        "Optimize — negotiate preferred-supplier rates; reduce reliance on contingency recruitment",
     ),
     "houlihan lokey advisors, llc": (
         "M&A",
         "Investment bank providing M&A advisory, restructuring and valuation services",
-        "Optimize costs — scope mandates with fixed-fee retainers and success-fee caps",
+        "Optimize — scope mandates with fixed-fee retainers and success-fee caps",
     ),
     "vector capital management lp": (
         "M&A",
         "Private equity and fund management advisory",
-        "Optimize costs — review scope of ongoing advisory mandate",
+        "Optimize — review scope of ongoing advisory mandate",
     ),
     "hubspot ireland limited": (
         "Marketing",
@@ -258,7 +258,7 @@ KNOWN: dict[str, tuple[str, str, str]] = {
     "planful, inc.": (
         "Finance",
         "Cloud financial planning and analysis (FP&A) platform",
-        "Optimize costs — audit active users; negotiate annual vs. monthly billing",
+        "Optimize — audit active users; negotiate annual vs. monthly billing",
     ),
     "cognism limited": (
         "Sales",
@@ -273,12 +273,12 @@ KNOWN: dict[str, tuple[str, str, str]] = {
     "tmforum": (
         "Marketing",
         "Telecommunications industry association — membership, events and standards access",
-        "Optimize costs — audit active participation level; right-size membership tier",
+        "Optimize — audit active participation level; right-size membership tier",
     ),
     "nefron - obrt za poslovne usluge": (
         "Professional Services",
         "Business-services contractor (Croatia)",
-        "Optimize costs — review engagement scope and hourly rates at renewal",
+        "Optimize — review engagement scope and hourly rates at renewal",
     ),
     "bupa- supplier": (
         "G&A",
@@ -371,7 +371,7 @@ SUGG_RULES: list[tuple[list[str], str]] = [
     (["navan", "tripaction"],
      "Consolidate — merge entities into a single global travel-management agreement"),
     (["salesforce"],
-     "Optimize costs — renegotiate enterprise licence; audit inactive seats"),
+     "Optimize — renegotiate enterprise licence; audit inactive seats"),
     (["hubspot"],
      "Consolidate — evaluate replacement by Salesforce Marketing Cloud to eliminate redundancy"),
     (["cognism"],
@@ -385,31 +385,31 @@ SUGG_RULES: list[tuple[list[str], str]] = [
     (["cloud technology solutions", "cloudcrossing"],
      "Consolidate — evaluate merging Google/cloud resellers under a single partner agreement"),
     (["catering", "food", "restaurant", "muring", "ivic"],
-     "Optimize costs — consolidate catering under a single preferred supplier"),
+     "Optimize — consolidate catering under a single preferred supplier"),
     (["studentski", "student centar", "student center"],
-     "Optimize costs — review necessity; terminate if not business-critical"),
+     "Optimize — review necessity; terminate if not business-critical"),
     (["hotel", "accommodation", "inn"],
-     "Optimize costs — route bookings through Navan to capture negotiated rates"),
+     "Optimize — route bookings through Navan to capture negotiated rates"),
     (["insurance", "insur"],
-     "Optimize costs — run competitive tender at renewal; explore broker consolidation"),
+     "Optimize — run competitive tender at renewal; explore broker consolidation"),
     (["law", "legal", "solicitor", "counsel", "bisley", "accutrainee"],
-     "Optimize costs — negotiate panel-firm retainer; cap hourly rates"),
+     "Optimize — negotiate panel-firm retainer; cap hourly rates"),
     (["audit", "accounting", "bdo", "grant thornton"],
-     "Optimize costs — use fixed-fee engagement letters; benchmark market rates annually"),
+     "Optimize — use fixed-fee engagement letters; benchmark market rates annually"),
     (["recruit", "staffing", "mason frank", "harmonic"],
-     "Optimize costs — negotiate preferred-supplier rates; reduce contingency search reliance"),
+     "Optimize — negotiate preferred-supplier rates; reduce contingency search reliance"),
     (["telecom", "telephon", "telefon", "mobile"],
-     "Optimize costs — audit active lines; renegotiate volume-based contract"),
+     "Optimize — audit active lines; renegotiate volume-based contract"),
     (["training", "learning", "education"],
-     "Optimize costs — consolidate training budget under a single L&D platform"),
+     "Optimize — consolidate training budget under a single L&D platform"),
     (["office", "space", "tower", "wework", "tog ", "gpt ", "weking", "innovent", "premises"],
-     "Optimize costs — audit desk utilisation under hybrid policy; renegotiate headcount-based pricing"),
+     "Optimize — audit desk utilisation under hybrid policy; renegotiate headcount-based pricing"),
     (["courier", "dhl", "fedex", "delivery"],
      "Consolidate — use a single preferred courier with negotiated volume rates"),
     (["software", "platform", "saas", "app "],
-     "Optimize costs — audit active users; negotiate annual prepay discount"),
+     "Optimize — audit active users; negotiate annual prepay discount"),
     (["consult", "advisory", "4i", "accenture", "capgemini"],
-     "Optimize costs — scope as fixed-fee projects; reduce open-ended time-and-materials exposure"),
+     "Optimize — scope as fixed-fee projects; reduce open-ended time-and-materials exposure"),
 ]
 
 
@@ -425,7 +425,7 @@ def classify(vendor_name: str) -> tuple[str, str, str]:
     # Keyword rules
     dept = _match_rules(key, DEPT_RULES, "G&A")
     desc = _match_rules(key, DESC_RULES, "Corporate services vendor")
-    sugg = _match_rules(key, SUGG_RULES, "Optimize costs — review spend annually; benchmark at renewal")
+    sugg = _match_rules(key, SUGG_RULES, "Optimize — review spend annually; benchmark at renewal")
     return dept, desc, sugg
 
 
@@ -577,22 +577,53 @@ All three actions use existing vendor relationships and require no new tools or 
 # Tab builders
 # ---------------------------------------------------------------------------
 
+EM_DASH = "\u2014"
+
 def build_vendor_tab(ws, rows: list[dict]) -> None:
-    """Fill department (B), description (D), suggestion (E) for each vendor row.
-    Column C (cost) is never touched."""
+    """Fill department (B), description (D), suggestion action (E), notes (F).
+    Column C (cost) is never touched.
+    Suggestions are stored as 'Action — notes'; E gets the action verb,
+    F gets the detail notes."""
+
+    # Update col E header and add col F header
+    e1 = ws.cell(row=1, column=5)
+    e1.value = "Suggestion (Consolidate / Terminate / Optimize)"
+    e1.font = hdr_font(size=8)
+    e1.fill = dark_fill()
+    e1.alignment = centre(wrap=True)
+
+    f1 = ws.cell(row=1, column=6)
+    f1.value = "Notes"
+    f1.font = hdr_font(size=8)
+    f1.fill = dark_fill()
+    f1.alignment = centre(wrap=True)
+
+    ws.column_dimensions["E"].width = 14
+    ws.column_dimensions["F"].width = 52
 
     for idx, row in enumerate(rows, start=2):   # data starts at row 2
         dept, desc, sugg = classify(row["vendor_name"])
 
+        # Split "Action — notes detail" into two parts
+        if EM_DASH in sugg:
+            action, notes = sugg.split(EM_DASH, 1)
+            action = action.strip()
+            notes  = notes.strip()
+        else:
+            action = sugg.strip()
+            notes  = ""
+
         cell_b = ws.cell(row=idx, column=2)
         cell_d = ws.cell(row=idx, column=4)
         cell_e = ws.cell(row=idx, column=5)
+        cell_f = ws.cell(row=idx, column=6)
 
         cell_b.value = dept
         cell_d.value = desc
-        cell_e.value = sugg
+        cell_e.value = action
+        cell_f.value = notes
 
-        for cell in (cell_b, cell_d, cell_e):
+        for cell in (cell_b, cell_d, cell_e, cell_f):
             cell.font = body_font(size=8)
             cell.alignment = left(wrap=True)
             # Alternate row shading for readability
